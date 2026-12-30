@@ -63,12 +63,18 @@ We do not know the mechanism. It behaves like a power-saving state, but nothing 
 
 ## Run it
 
-Needs a Windows HIP SDK with clang.
+Install the Windows HIP SDK with clang. In Command Prompt, clone the repository and build the two tools. The build uses `HIP_PATH` by default. If it is unset, set `HIP_SDK` to your SDK directory before running `build.bat`.
 
 ```bat
-set HIP_SDK=C:\path\to\hip\sdk
+git clone https://github.com/Stickman803/rdna2-win-tap.git
+cd rdna2-win-tap
 build.bat
 bin\hostlink_bench.exe --list
+```
+
+Replace the example PCI bus IDs below with two from the list.
+
+```bat
 bin\hostlink_bench.exe --a 0000:03:00.0 --b 0000:06:00.0
 ```
 
